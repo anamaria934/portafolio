@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Fusa | Tienda de ropa (demo)</title>
+<style>
+:root{--negro:#151515;--cafe:#7a5c3e;--crema:#f6f1ea;--gris:#6d6d6d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--negro);background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #e5e0d8;position:sticky;top:0;background:#fff;z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-size:1.5rem;letter-spacing:4px;font-weight:700}
+.carrito-btn{background:var(--negro);color:#fff;border:0;padding:9px 16px;border-radius:30px;cursor:pointer;font-family:inherit}
+.hero{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),linear-gradient(135deg,#3b2d22,#a3825f);color:#fff;text-align:center;padding:110px 20px}
+.hero h1{font-size:2.8rem;font-weight:400;letter-spacing:2px}
+.hero p{margin-top:10px;font-family:Arial,sans-serif;opacity:.9}
+.filtros{display:flex;gap:10px;justify-content:center;margin:40px 0 28px;flex-wrap:wrap}
+.filtros button{border:1px solid var(--negro);background:#fff;padding:8px 18px;border-radius:30px;cursor:pointer;font-family:Arial,sans-serif}
+.filtros button.activo{background:var(--negro);color:#fff}
+.productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;margin-bottom:60px}
+.prod{background:var(--crema);border-radius:6px;overflow:hidden;font-family:Arial,sans-serif}
+.prod .img{height:220px;display:flex;align-items:center;justify-content:center;font-size:4.5rem}
+.prod .info{padding:14px}
+.prod h3{font-family:Georgia,serif;font-weight:400}
+.prod .precio{color:var(--cafe);font-weight:700;margin:6px 0 10px}
+.prod button{width:100%;padding:9px;border:0;background:var(--negro);color:#fff;cursor:pointer;border-radius:4px}
+.prod button:hover{background:var(--cafe)}
+aside{position:fixed;top:0;right:-380px;width:360px;max-width:100%;height:100%;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.15);padding:24px;transition:right .3s;z-index:20;font-family:Arial,sans-serif;display:flex;flex-direction:column}
+aside.abierto{right:0}
+aside h2{font-family:Georgia,serif;margin-bottom:16px}
+#lista{flex:1;overflow:auto}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:.92rem}
+.item button{border:0;background:none;color:#b33;cursor:pointer}
+.total{font-size:1.15rem;font-weight:700;margin:16px 0}
+.pagar{padding:12px;background:var(--cafe);color:#fff;border:0;border-radius:4px;cursor:pointer}
+.cerrar{align-self:flex-end;border:0;background:none;font-size:1.4rem;cursor:pointer}
+footer{background:var(--negro);color:#bbb;text-align:center;padding:30px;font-family:Arial,sans-serif;font-size:.88rem}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <span class="logo">ATELIER FUSA</span>
+  <button class="carrito-btn" onclick="toggleCarrito()">🛍 Carrito (<span id="cuenta">0</span>)</button>
+</nav></div></header>
+
+<section class="hero">
+  <h1>Colección Temporada 2026</h1>
+  <p>Ropa hecha en Colombia · Envíos a todo el país</p>
+</section>
+
+<div class="wrap">
+  <div class="filtros" id="filtros"></div>
+  <div class="productos" id="productos"></div>
+</div>
+
+<aside id="carrito">
+  <button class="cerrar" onclick="toggleCarrito()">✕</button>
+  <h2>Tu carrito</h2>
+  <div id="lista"></div>
+  <div class="total">Total: <span id="total">$0</span></div>
+  <button class="pagar" onclick="pagar()">Finalizar compra</button>
+</aside>
+
+<footer>Sitio de demostración creado por Ana María Mendoza Moreno · <a href="../../">Volver al portafolio</a></footer>
+
+<script>
+const productos=[
+  {id:1,nombre:"Chaqueta de jean",cat:"Mujer",precio:159900,ico:"🧥"},
+  {id:2,nombre:"Vestido floral",cat:"Mujer",precio:129900,ico:"👗"},
+  {id:3,nombre:"Blusa de lino",cat:"Mujer",precio:89900,ico:"👚"},
+  {id:4,nombre:"Camisa Oxford",cat:"Hombre",precio:99900,ico:"👔"},
+  {id:5,nombre:"Camiseta básica",cat:"Hombre",precio:49900,ico:"👕"},
+  {id:6,nombre:"Jean slim",cat:"Hombre",precio:139900,ico:"👖"},
+  {id:7,nombre:"Tenis urbanos",cat:"Accesorios",precio:189900,ico:"👟"},
+  {id:8,nombre:"Bolso de cuero",cat:"Accesorios",precio:219900,ico:"👜"}
+];
+const carrito=[];
+const cop=n=>"$"+n.toLocaleString("es-CO");
+let filtro="Todo";
+function pintarFiltros(){
+  const cats=["Todo",...new Set(productos.map(p=>p.cat))];
+  document.getElementById("filtros").innerHTML=cats.map(c=>`<button class="${c===filtro?'activo':''}" onclick="filtrar('${c}')">${c}</button>`).join("");
+}
+function filtrar(c){filtro=c;pintarFiltros();pintarProductos();}
+function pintarProductos(){
+  const lista=productos.filter(p=>filtro==="Todo"||p.cat===filtro);
+  document.getElementById("productos").innerHTML=lista.map(p=>`
+    <div class="prod"><div class="img">${p.ico}</div><div class="info">
+      <h3>${p.nombre}</h3><div class="precio">${cop(p.precio)}</div>
+      <button onclick="agregar(${p.id})">Agregar al carrito</button></div></div>`).join("");
+}
+function agregar(id){carrito.push(productos.find(p=>p.id===id));pintarCarrito();}
+function quitar(i){carrito.splice(i,1);pintarCarrito();}
+function pintarCarrito(){
+  document.getElementById("cuenta").textContent=carrito.length;
+  document.getElementById("lista").innerHTML=carrito.length?carrito.map((p,i)=>`<div class="item"><span>${p.ico} ${p.nombre}</span><span>${cop(p.precio)} <button onclick="quitar(${i})">✕</button></span></div>`).join(""):"<p>Tu carrito está vacío.</p>";
+  document.getElementById("total").textContent=cop(carrito.reduce((s,p)=>s+p.precio,0));
+}
+function toggleCarrito(){document.getElementById("carrito").classList.toggle("abierto");}
+function pagar(){
+  if(!carrito.length){alert("Agrega al menos un producto.");return;}
+  alert("¡Gracias por tu compra! (demo) Total: "+document.getElementById("total").textContent);
+  carrito.length=0;pintarCarrito();toggleCarrito();
+}
+pintarFiltros();pintarProductos();pintarCarrito();
+</script>
+</body>
+</html>
