@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fogón de la Sabana | Restaurante (demo)</title>
+<style>
+:root{--rojo:#8c2f1b;--naranja:#e0913a;--crema:#fff8ef;--texto:#2b1d14}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Trebuchet MS",Arial,sans-serif;color:var(--texto);background:var(--crema)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 20px}
+header{background:var(--rojo);color:#fff;position:sticky;top:0;z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-size:1.35rem;font-weight:700}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:.95rem}
+.hero{background:linear-gradient(rgba(60,20,10,.55),rgba(60,20,10,.55)),linear-gradient(135deg,#8c2f1b,#e0913a);color:#fff;text-align:center;padding:100px 20px}
+.hero h1{font-size:2.6rem}
+.hero p{margin:10px 0 22px;opacity:.95}
+.hero a{background:#fff;color:var(--rojo);padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:700}
+section{padding:60px 0}
+h2{text-align:center;color:var(--rojo);font-size:1.9rem;margin-bottom:24px}
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--rojo);background:none;color:var(--rojo);padding:7px 18px;border-radius:30px;cursor:pointer;font-weight:700}
+.tabs button.activo{background:var(--rojo);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.plato{background:#fff;border-radius:10px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.plato .ico{font-size:2.4rem}
+.plato div.t{flex:1}
+.plato h3{font-size:1.05rem}
+.plato p{font-size:.85rem;color:#6b5a4e}
+.plato .precio{color:var(--rojo);font-weight:700}
+.plato button{background:var(--naranja);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.pedido{background:#fff;border-radius:10px;padding:20px;margin-top:30px}
+.pedido h3{color:var(--rojo);margin-bottom:10px}
+.linea{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #ddd;font-size:.93rem}
+.res{background:#fff;max-width:560px;margin:0 auto;border-radius:12px;padding:26px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.res label{display:block;font-weight:700;margin:12px 0 4px;font-size:.9rem}
+.res input,.res select{width:100%;padding:10px;border:1px solid #d8c9bb;border-radius:6px;font-family:inherit}
+.res button{margin-top:18px;width:100%;padding:12px;background:var(--rojo);color:#fff;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+#msg{margin-top:14px;font-weight:700;text-align:center}
+footer{background:var(--texto);color:#d9c9b9;text-align:center;padding:28px;font-size:.88rem}
+footer a{color:#fff}
+@media(max-width:600px){nav a{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <span class="logo">🔥 Fogón de la Sabana</span>
+  <div><a href="#menu">Menú</a><a href="#reservas">Reservas</a><a href="#ubicacion">Ubicación</a></div>
+</nav></div></header>
+
+<section class="hero">
+  <h1>Cocina colombiana de leña</h1>
+  <p>Sabores de la región del Sumapaz desde 2010</p>
+  <a href="#reservas">Reservar mesa</a>
+</section>
+
+<section id="menu"><div class="wrap">
+  <h2>Nuestro menú</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu" id="platos"></div>
+  <div class="pedido">
+    <h3>🧾 Tu pedido para llevar</h3>
+    <div id="lineas"><p>Agrega platos con el botón +</p></div>
+    <p style="margin-top:10px;font-weight:700">Total: <span id="total">$0</span></p>
+  </div>
+</div></section>
+
+<section id="reservas"><div class="wrap">
+  <h2>Reserva tu mesa</h2>
+  <form class="res" onsubmit="reservar(event)">
+    <label>Nombre</label><input id="nombre" required>
+    <label>Fecha</label><input type="date" id="fecha" required>
+    <label>Hora</label>
+    <select id="hora"><option>12:00</option><option>13:00</option><option>14:00</option><option>19:00</option><option>20:00</option></select>
+    <label>Personas</label><input type="number" id="personas" min="1" max="12" value="2" required>
+    <button>Confirmar reserva</button>
+    <p id="msg"></p>
+  </form>
+</div></section>
+
+<section id="ubicacion" style="padding-top:0"><div class="wrap" style="text-align:center">
+  <h2>Visítanos</h2>
+  <p>Fusagasugá, Cundinamarca · Lunes a domingo, 11:30 a. m. – 9:30 p. m.</p>
+</div></section>
+
+<footer>Sitio de demostración creado por Ana María Mendoza Moreno · <a href="../../">Volver al portafolio</a></footer>
+
+<script>
+const platos=[
+  {n:"Ajiaco santafereño",c:"Platos fuertes",p:32000,d:"Con pollo, mazorca, alcaparras y crema",i:"🍲"},
+  {n:"Bandeja paisa",c:"Platos fuertes",p:38000,d:"Fríjoles, chicharrón, carne molida, huevo y arepa",i:"🍛"},
+  {n:"Sobrebarriga a la criolla",c:"Platos fuertes",p:35000,d:"Con papa salada y arroz",i:"🥩"},
+  {n:"Empanadas (x3)",c:"Entradas",p:9000,d:"De carne con ají casero",i:"🥟"},
+  {n:"Patacón con hogao",c:"Entradas",p:12000,d:"Plátano verde crocante",i:"🫓"},
+  {n:"Limonada de coco",c:"Bebidas",p:9500,d:"Natural y bien fría",i:"🥥"},
+  {n:"Aguapanela con queso",c:"Bebidas",p:6000,d:"Caliente, como en el campo",i:"☕"},
+  {n:"Postre de natas",c:"Postres",p:10000,d:"Receta tradicional",i:"🍮"}
+];
+const pedido={};
+const cop=n=>"$"+n.toLocaleString("es-CO");
+let cat="Platos fuertes";
+const cats=[...new Set(platos.map(p=>p.c))];
+function tabs(){document.getElementById("tabs").innerHTML=cats.map(c=>`<button class="${c===cat?'activo':''}" onclick="cat='${c}';tabs();pintar()">${c}</button>`).join("");}
+function pintar(){
+  document.getElementById("platos").innerHTML=platos.filter(p=>p.c===cat).map(p=>`
+   <div class="plato"><span class="ico">${p.i}</span><div class="t"><h3>${p.n}</h3><p>${p.d}</p><span class="precio">${cop(p.p)}</span></div>
+   <button onclick="sumar('${p.n}')" aria-label="Agregar">+</button></div>`).join("");
+}
+function sumar(n){pedido[n]=(pedido[n]||0)+1;pintarPedido();}
+function pintarPedido(){
+  const ks=Object.keys(pedido);
+  let total=0;
+  document.getElementById("lineas").innerHTML=ks.map(k=>{const pl=platos.find(x=>x.n===k);total+=pl.p*pedido[k];return `<div class="linea"><span>${pedido[k]} × ${k}</span><span>${cop(pl.p*pedido[k])}</span></div>`}).join("")||"<p>Agrega platos con el botón +</p>";
+  document.getElementById("total").textContent=cop(total);
+}
+const hoy=new Date().toISOString().split("T")[0];
+document.getElementById("fecha").min=hoy;
+function reservar(e){
+  e.preventDefault();
+  const f=document.getElementById("fecha").value, n=document.getElementById("nombre").value, h=document.getElementById("hora").value, p=document.getElementById("personas").value;
+  const m=document.getElementById("msg");
+  if(f<hoy){m.style.color="#b33";m.textContent="La fecha no puede ser anterior a hoy.";return;}
+  m.style.color="green";
+  m.textContent=`✔ Listo ${n}: mesa para ${p} el ${f} a las ${h}. (demo)`;
+  e.target.reset();
+}
+tabs();pintar();
+</script>
+</body>
+</html>
