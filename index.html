@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana María Mendoza Moreno | Ingeniera de Sistemas</title>
+<meta name="description" content="Portafolio de Ana María Mendoza Moreno, Ingeniera de Sistemas y Computación de la Universidad de Cundinamarca.">
+<style>
+:root{--azul:#1f3a68;--azul2:#2f5fa7;--claro:#eef3fb;--texto:#1d2433;--gris:#5b6576;--borde:#d9e1ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-height:1.6;background:#fff}
+a{color:var(--azul2);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borde);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;height:62px}
+nav .logo{font-weight:700;color:var(--azul)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem}
+nav ul a{color:var(--texto)}
+nav ul a:hover{color:var(--azul2)}
+.hero{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;padding:90px 0 80px}
+.hero h1{font-size:2.6rem;line-height:1.2}
+.hero p.rol{font-size:1.25rem;opacity:.9;margin:8px 0 18px}
+.hero p.intro{max-width:640px;opacity:.92}
+.btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem}
+.btn.blanco{background:#fff;color:var(--azul)}
+.btn.borde{border:1.5px solid #fff;color:#fff}
+section{padding:70px 0}
+section.alt{background:var(--claro)}
+h2{font-size:1.7rem;color:var(--azul);margin-bottom:8px}
+.sub{color:var(--gris);margin-bottom:34px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card h3{color:var(--azul);margin-bottom:6px;font-size:1.12rem}
+.card p{color:var(--gris);font-size:.95rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tags span{background:var(--claro);color:var(--azul);font-size:.78rem;padding:3px 9px;border-radius:20px;font-weight:600}
+.card .link{font-weight:600}
+.demo .prev{height:150px;border-radius:8px;margin:-6px -6px 16px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff}
+.p1{background:linear-gradient(135deg,#111,#7a5c3e)}
+.p2{background:linear-gradient(135deg,#8c2f1b,#e0913a)}
+.p3{background:linear-gradient(135deg,#0b6e78,#3fb6a8)}
+.skills{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.skills div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px}
+.skills h4{color:var(--azul);margin-bottom:8px}
+.skills ul{list-style:none;color:var(--gris);font-size:.93rem}
+.skills li::before{content:"▸ ";color:var(--azul2)}
+.cert{display:flex;gap:14px;align-items:flex-start}
+.cert .ico{min-width:46px;height:46px;border-radius:10px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.cert small{color:var(--gris)}
+.timeline{border-left:3px solid var(--azul2);padding-left:22px}
+.timeline div{margin-bottom:22px}
+.timeline h4{color:var(--azul)}
+.timeline span{color:var(--gris);font-size:.9rem}
+footer{background:var(--azul);color:#dfe7f5;padding:40px 0;text-align:center}
+footer a{color:#fff;font-weight:600}
+@media(max-width:700px){nav ul{display:none}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <span class="logo">AM · Mendoza</span>
+  <ul>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#certificaciones">Certificaciones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Ana María Mendoza Moreno</h1>
+  <p class="rol">Ingeniera de Sistemas y Computación · Desarrollo web, nube y datos</p>
+  <p class="intro">Egresada de la Universidad de Cundinamarca (Fusagasugá). Construyo aplicaciones web de punta a punta —desde la base de datos y la API hasta la interfaz— y tengo formación en arquitectura en la nube con AWS y en análisis de datos con Power BI.</p>
+  <div class="btns">
+    <a class="btn blanco" href="#proyectos">Ver proyectos</a>
+    <a class="btn borde" href="#contacto">Contactarme</a>
+  </div>
+</div></section>
+
+<section id="sobre-mi"><div class="wrap">
+  <h2>Sobre mí</h2>
+  <p class="sub">Formación y trayectoria</p>
+  <div class="timeline">
+    <div><h4>Ingeniería de Sistemas y Computación</h4><span>Universidad de Cundinamarca · Fusagasugá · 2026</span>
+      <p>Opción de grado: <strong>SaberesAgroFusa</strong>, aplicación móvil y tablero web de precios agropecuarios para la plaza de mercado de Fusagasugá (proyecto de Interacción Social Universitaria).</p></div>
+    <div><h4>Línea de profundización en Redes e Infraestructura</h4><span>Universidad de Cundinamarca · 2026</span>
+      <p>Proyectos de SD-WAN en GNS3, seguridad perimetral con MikroTik, y matrices de riesgo bajo ISO/IEC 27001.</p></div>
+    <div><h4>Bachiller Técnico Comercial</h4><span>Instituto Santander · Fusagasugá · 2021</span></div>
+  </div>
+</div></section>
+
+<section id="proyectos" class="alt"><div class="wrap">
+  <h2>Proyectos</h2>
+  <p class="sub">Sitios de ejemplo para negocios reales y proyectos académicos</p>
+  <div class="grid">
+    <div class="card demo">
+      <div class="prev p1">👗</div>
+      <h3>Tienda de ropa — "Atelier Fusa"</h3>
+      <p>Catálogo con filtros por categoría, carrito de compras con totales en pesos colombianos y diseño adaptable a celular.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <a class="link" href="demos/tienda-ropa/">Ver demo →</a>
+    </div>
+    <div class="card demo">
+      <div class="prev p2">🍽️</div>
+      <h3>Restaurante — "Fogón de la Sabana"</h3>
+      <p>Menú por categorías, pedido en línea con resumen y formulario de reservas con validación de fecha y número de personas.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <a class="link" href="demos/restaurante/">Ver demo →</a>
+    </div>
+    <div class="card demo">
+      <div class="prev p3">🩺</div>
+      <h3>Centro médico — "Clínica Vida Sumapaz"</h3>
+      <p>Especialidades, directorio de médicos y agendamiento de citas con horarios disponibles y confirmación.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <a class="link" href="demos/centro-medico/">Ver demo →</a>
+    </div>
+    <div class="card">
+      <h3>SaberesAgroFusa</h3>
+      <p>Proyecto de grado: app móvil y tablero web para consultar precios agropecuarios en los mercados de Fusagasugá. Metodología XP con Kanban y desarrollo guiado por pruebas (TDD).</p>
+      <div class="tags"><span>Flutter</span><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>Jira</span><span>Figma</span></div>
+    </div>
+    <div class="card">
+      <h3>E-commerce con microservicios</h3>
+      <p>Backend dividido en servicios de autenticación, catálogo, categorías, compras, proveedores y suscripciones, expuestos a través de un API Gateway.</p>
+      <div class="tags"><span>Java</span><span>Spring Boot</span><span>API Gateway</span><span>REST</span></div>
+      <a class="link" href="https://github.com/JSOB-AMMM">Ver repositorios →</a>
+    </div>
+    <div class="card">
+      <h3>Red SD-WAN multisede</h3>
+      <p>Diseño y laboratorio de una red WAN para una empresa con sede en Bogotá y sucursales en Medellín, Cali y Barranquilla: MPLS, Internet de respaldo, seguridad y QoS.</p>
+      <div class="tags"><span>GNS3</span><span>Cisco IOS</span><span>MikroTik</span><span>ISO 27001</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="habilidades"><div class="wrap">
+  <h2>Habilidades</h2>
+  <p class="sub">Herramientas con las que trabajo</p>
+  <div class="skills">
+    <div><h4>Desarrollo</h4><ul><li>Java · Spring Boot</li><li>Python</li><li>JavaScript · React</li><li>HTML · CSS</li><li>Flutter</li></ul></div>
+    <div><h4>Datos</h4><ul><li>PostgreSQL · SQL</li><li>Power BI (DAX, modelado)</li><li>Diseño de bases de datos</li></ul></div>
+    <div><h4>Nube e infraestructura</h4><ul><li>AWS Well-Architected</li><li>Amazon OpenSearch · RAG</li><li>Redes: GNS3, Cisco, MikroTik</li></ul></div>
+    <div><h4>Metodologías</h4><ul><li>XP · Kanban</li><li>TDD y pruebas unitarias</li><li>Arquitectura limpia y hexagonal</li><li>Git · GitHub · Jira · Figma</li></ul></div>
+  </div>
+</div></section>
+
+<section id="certificaciones" class="alt"><div class="wrap">
+  <h2>Certificaciones</h2>
+  <p class="sub">Cursos completados en 2026</p>
+  <div class="grid">
+    <div class="card cert"><div class="ico">AWS</div><div><h3>AWS Well-Architected Foundations</h3><small>AWS Training &amp; Certification · Octubre 2026</small></div></div>
+    <div class="card cert"><div class="ico">AWS</div><div><h3>Building RAG workflows with Amazon OpenSearch Service</h3><small>AWS Training &amp; Certification · Octubre 2026</small></div></div>
+    <div class="card cert"><div class="ico">MS</div><div><h3>PL-300: Microsoft Power BI Data Analyst</h3><small>Curso oficial Microsoft · 24 horas · Noviembre 2026</small></div></div>
+  </div>
+</div></section>
+
+<footer id="contacto"><div class="wrap">
+  <h2 style="color:#fff">Hablemos</h2>
+  <p>¿Tienes un proyecto o una vacante? Escríbeme.</p>
+  <p style="margin-top:10px"><a href="https://github.com/anamaria934">github.com/anamaria934</a> · Fusagasugá, Cundinamarca</p>
+  <p style="margin-top:18px;font-size:.85rem;opacity:.8">© 2026 Ana María Mendoza Moreno</p>
+</div></footer>
+</body>
+</html>
